@@ -1,11 +1,9 @@
 #include "shared.hpp"
 
-#include <malloc.h>
 #include <stdarg.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include <Windows.h>
 
 
 f32 EvaluateQuadraticBezierCurve(f32 y1, f32 y2, f32 y3, f32 t)

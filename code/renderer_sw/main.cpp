@@ -1,8 +1,10 @@
 ﻿#include "stb_image_write.h"
 #include "../shared.hpp"
 
-#include <Windows.h>
 #include <math.h>
+#include <stdio.h>
+#include <string.h>
+#include <chrono>
 #include <ctype.h>
 #include <vector>
 
@@ -232,8 +234,7 @@ static bool RenderCodePoint(u32 codePoint, const char* outputPath, u32 w, u32 h,
 		return false;
 	}
 
-	LARGE_INTEGER start;
-	QueryPerformanceCounter(&start);
+	const auto start = std::chrono::steady_clock::now();
 
 	f32 scaleX = (f32)cp.width / (f32)w;
 	f32 scaleY = (f32)cp.height / (f32)h;
@@ -299,8 +300,7 @@ static bool RenderCodePoint(u32 codePoint, const char* outputPath, u32 w, u32 h,
 		}
 	}
 
-	LARGE_INTEGER end;
-	QueryPerformanceCounter(&end);
+	const auto end = std::chrono::steady_clock::now();
 
 	if(!stbi_write_tga(outputPath, w, h, 1, imageData))
 	{
@@ -308,9 +308,7 @@ static bool RenderCodePoint(u32 codePoint, const char* outputPath, u32 w, u32 h,
 		return false;
 	}
 
-	LARGE_INTEGER freq;
-	QueryPerformanceFrequency(&freq);
-	const u64 durationMS = (u64)(((LONGLONG)1000 * (end.QuadPart - start.QuadPart)) / freq.QuadPart);
+	const u64 durationMS = (u64)std::chrono::duration_cast<std::chrono::milliseconds>(end - start).count();
 	printf("Duration: %u ms\n", (unsigned int)durationMS);
 	printf("Pixels: %u\n", (unsigned int)(w * h));
 	printf("Speed: %.1f ms per megapixel\n", (float)(1000000.0 * ((f64)durationMS / (f64)(w * h))));

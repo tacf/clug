@@ -1,7 +1,9 @@
-﻿#include "stb_truetype.h"
-#include "../shared.hpp"
+﻿#include "../shared.hpp"
+#include "stb_truetype.h"
 
+#include <math.h>
 #include <stdio.h>
+#include <string.h>
 #include <assert.h>
 #include <vector>
 #include <algorithm>
