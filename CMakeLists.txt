@@ -19,8 +19,8 @@ add_library(stb INTERFACE)
 target_include_directories(stb SYSTEM INTERFACE vendor/stb)
 
 # Code shared by all executables
-add_library(clug_shared STATIC code/shared.cpp code/shared.hpp)
-target_include_directories(clug_shared PUBLIC code)
+add_library(clug_shared STATIC src/shared.cpp src/shared.hpp)
+target_include_directories(clug_shared PUBLIC src)
 
 if(MSVC)
 	target_compile_definitions(clug_shared PUBLIC _CRT_SECURE_NO_WARNINGS)
@@ -31,15 +31,15 @@ endif()
 
 # Font generator
 add_executable(fontgen
-	code/generator/main.cpp
-	code/generator/stb_truetype.cpp
+	src/generator/main.cpp
+	src/generator/stb_truetype.cpp
 )
 target_link_libraries(fontgen PRIVATE clug_shared stb)
 
 # Software renderer
 add_executable(fontrender
-	code/renderer_sw/main.cpp
-	code/renderer_sw/stb_image_write.cpp
+	src/renderer_sw/main.cpp
+	src/renderer_sw/stb_image_write.cpp
 )
 target_link_libraries(fontrender PRIVATE clug_shared stb)
 
@@ -114,7 +114,7 @@ foreach(targetExt IN LISTS clugShaderTargets)
 	list(GET targetExt 0 target)
 	list(GET targetExt 1 ext)
 	foreach(shader glyph background)
-		set(source ${CMAKE_SOURCE_DIR}/code/renderer_sdl3/shaders/${shader}.slang)
+		set(source ${CMAKE_SOURCE_DIR}/src/renderer_sdl3/shaders/${shader}.slang)
 		clug_add_shader(clugShaderHeaders ${source} ${shader}_vs vsMain vertex ${target} ${ext})
 		clug_add_shader(clugShaderHeaders ${source} ${shader}_fs fsMain fragment ${target} ${ext})
 	endforeach()
@@ -122,9 +122,9 @@ endforeach()
 
 # SDL3 picks the GPU backend
 add_executable(fontrendersdl3
-	code/renderer_sdl3/main.cpp
-	code/renderer_sdl3/shaders/glyph.slang
-	code/renderer_sdl3/shaders/background.slang
+	src/renderer_sdl3/main.cpp
+	src/renderer_sdl3/shaders/glyph.slang
+	src/renderer_sdl3/shaders/background.slang
 	${clugShaderHeaders}
 )
 target_include_directories(fontrendersdl3 PRIVATE ${clugShaderDir})

@@ -28,6 +28,13 @@ cmake --build build
 
 The executables are written to `build/bin`.
 
+The Makefile wraps the build and runs the renderers on a font (the system sans-serif font by default). Output goes to `build/out`.
+
+```sh
+make run-sw  FONT=path/to/font.ttf RANGE=65,90 RES=512,512
+make run-gpu FONT=path/to/font.ttf TEXT=Hello
+```
+
 SDL 3 is downloaded and built automatically through CMake's FetchContent. The stb headers live in `vendor/stb`.
 
 The hardware renderer's shaders are written in Slang and compiled at build time with `slangc`. If `slangc` is not installed, CMake prints a warning and skips the hardware renderer.
